@@ -1,0 +1,36 @@
+{
+  "local": {
+    "BoldToken": {
+      "address": "0xd599074db2bd5a9081c0565372fcdba3b7712e3d"
+    },
+    "Governance": {
+      "address": "0x79fdb65c20e75f8961d54f6714d2fcc4c30d1073"
+    }
+  },
+  "mainnet": {
+    "BoldToken": {
+      "address": "0x6440f144b7e50d6a8439336510312d2f54beb01d",
+      "startBlock": 22483043
+    },
+    "Governance": {
+      "address": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
+      "startBlock": 22496547
+    }
+  },
+  "sepolia": {
+    "BoldToken": {
+      "address": "0xd599074db2bd5a9081c0565372fcdba3b7712e3d",
+      "startBlock": 35149838
+    },
+    "Governance": {
+      "address": "0xf68db4e851d89daf0fb842b01f75d94e0cb44f49",
+      "startBlock": 8316191
+    }
+  },
+  "base-sepolia": {
+    "BoldToken": {
+      "address": "0x0F7E4DC1caF772260D37256d88677196Cee14846",
+      "startBlock": 35170830
+    }
+  }
+}

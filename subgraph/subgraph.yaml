@@ -1,0 +1,110 @@
+specVersion: 1.2.0
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: BoldToken
+    source:
+      abi: BoldToken
+      address: "0x0F7E4DC1caF772260D37256d88677196Cee14846"
+      startBlock: 35170830
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Collateral
+        - CollateralAddresses
+      abis:
+        - name: BorrowerOperations
+          file: ./json/BorrowerOperations.json
+        - name: BoldToken
+          file: ./json/BoldToken.json
+        - name: CollateralRegistry
+          file: ./json/CollateralRegistry.json
+        - name: ERC20
+          file: ./json/ERC20.json
+        - name: TroveManager
+          file: ./json/TroveManager.json
+        - name: TroveNFT
+          file: ./json/TroveNFT.json
+      eventHandlers:
+        - event: CollateralRegistryAddressChanged(address)
+          handler: handleCollateralRegistryAddressChanged
+      file: ./src/BoldToken.mapping.ts
+    network: base-sepolia
+templates:
+  - name: TroveManager
+    kind: ethereum/contract
+    network: base-sepolia
+    source:
+      abi: TroveManager
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      file: ./src/TroveManager.mapping.ts
+      entities:
+        - Trove
+        - InterestRateBracket
+        - InterestBatch
+        - BorrowerInfo
+        - Collateral
+        - CollateralAddresses
+      abis:
+        - name: TroveManager
+          file: ./json/TroveManager.json
+        - name: TroveNFT
+          file: ./json/TroveNFT.json
+      eventHandlers:
+        - event: TroveOperation(indexed
+            uint256,uint8,uint256,uint256,uint256,int256,uint256,int256)
+          handler: handleTroveOperation
+          receipt: true
+        - event: TroveUpdated(indexed
+            uint256,uint256,uint256,uint256,uint256,uint256,uint256)
+          handler: handleTroveUpdated
+        - event: BatchedTroveUpdated(indexed
+            uint256,address,uint256,uint256,uint256,uint256,uint256)
+          handler: handleBatchedTroveUpdated
+          receipt: true
+        - event: BatchUpdated(indexed
+            address,uint8,uint256,uint256,uint256,uint256,uint256,uint256)
+          handler: handleBatchUpdated
+  - name: TroveNFT
+    kind: ethereum/contract
+    network: base-sepolia
+    source:
+      abi: TroveNFT
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      file: ./src/TroveNFT.mapping.ts
+      entities:
+        - BorrowerInfo
+        - Trove
+      abis:
+        - name: TroveNFT
+          file: ./json/TroveNFT.json
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,indexed uint256)
+          handler: handleTransfer
+  - name: CollSurplusPool
+    kind: ethereum/contract
+    network: base-sepolia
+    source:
+      abi: CollSurplusPool
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      file: ./src/CollSurplusPool.mapping.ts
+      entities:
+        - BorrowerInfo
+      abis:
+        - name: CollSurplusPool
+          file: ./json/CollSurplusPool.json
+      eventHandlers:
+        - event: CollBalanceUpdated(indexed address,uint256)
+          handler: handleCollBalanceUpdated
