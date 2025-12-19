@@ -6,26 +6,32 @@ loadEnvConfig(projectDir);
 
 const subgraphUrl = process.env.NEXT_PUBLIC_SUBGRAPH_URL;
 const subgraphOrigin = process.env.NEXT_PUBLIC_SUBGRAPH_ORIGIN;
-const apiKey = process.env.THEGRAPH_API_KEY;
 
 if (!subgraphUrl) {
-  throw new Error("Missing NEXT_PUBLIC_SUBGRAPH_URL in env.");
+  throw new Error(
+    "Subgraph URL not found in .env or .env.local. Please set NEXT_PUBLIC_SUBGRAPH_URL.",
+  );
 }
-if (!apiKey) {
-  throw new Error("Missing THEGRAPH_API_KEY in env.");
-}
+
+console.log("Using subgraph URL:", subgraphUrl);
+if (subgraphOrigin) console.log("Impersonating origin:", subgraphOrigin);
+console.log();
 
 const config: CodegenConfig = {
-  schema: {
-    [subgraphUrl]: {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        ...(subgraphOrigin ? { Origin: subgraphOrigin } : {}),
-      },
-    },
-  },
+  customFetch: subgraphOrigin
+    ? (url, options) => {
+      return fetch(url, {
+        ...options,
+        headers: {
+          ...options?.headers,
+          "Origin": subgraphOrigin,
+        },
+      });
+    }
+    : undefined,
 
-  documents: "src/**/*.{ts,tsx}",
+  schema: subgraphUrl,
+  documents: ["src/**/*.{ts,tsx}"],
   ignoreNoDocuments: true,
   generates: {
     "./src/graphql/": {

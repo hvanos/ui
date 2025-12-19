@@ -1,2 +1,7 @@
 nodejs 20
 pnpm 8
+
+cargo run -p graph-node --release -- \
+--postgres-url postgresql://postgres@localhost:5433/graph-node \
+--ethereum-rpc base-sepolia:https://base-sepolia.infura.io/v3/d85eb9d805b04848a222a478dcd6fe6f \
+--ipfs https://ipfs.thegraph.com

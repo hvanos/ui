@@ -7,6 +7,10 @@ import tokenSbold from "./token-icons/sbold.svg";
 import tokenSteth from "./token-icons/wsteth.svg";
 import tokenYbold from "./token-icons/ybold.svg";
 
+import tokenCbeth from "./token-icons/demo.svg";
+import tokenCbbtc from "./token-icons/demo.svg";
+import tokenSol from "./token-icons/demo.svg";
+
 // any external token, without a known symbol
 export type ExternalToken = {
   icon: string;
@@ -29,9 +33,12 @@ export type TokenSymbol =
   | "RETH"
   | "SBOLD"
   | "YBOLD"
+  | "CBETH"
+  | "CBBTC"
+  | "SOL"
   | "WSTETH";
 
-export type CollateralSymbol = TokenSymbol & ("ETH" | "RETH" | "WSTETH");
+export type CollateralSymbol = TokenSymbol & ("ETH" | "RETH" | "WSTETH" | "CBETH" | "CBBTC" | "SOL");
 
 export function isTokenSymbol(symbolOrUrl: string): symbolOrUrl is TokenSymbol {
   return (
@@ -43,11 +50,14 @@ export function isTokenSymbol(symbolOrUrl: string): symbolOrUrl is TokenSymbol {
     || symbolOrUrl === "SBOLD"
     || symbolOrUrl === "YBOLD"
     || symbolOrUrl === "WSTETH"
+    || symbolOrUrl === "CBETH"
+    || symbolOrUrl === "CBBTC"
+    || symbolOrUrl === "SOL"
   );
 }
 
 export function isCollateralSymbol(symbol: string): symbol is CollateralSymbol {
-  return symbol === "ETH" || symbol === "RETH" || symbol === "WSTETH";
+  return symbol === "ETH" || symbol === "RETH" || symbol === "WSTETH" || symbol === "CBETH" || symbol === "CBBTC" || symbol === "SOL";
 }
 
 export type CollateralToken = Token & {
@@ -106,7 +116,28 @@ export const WSTETH: CollateralToken = {
   symbol: "WSTETH" as const,
 } as const;
 
-export const COLLATERALS: CollateralToken[] = [ETH, RETH, WSTETH];
+export const CBETH: CollateralToken = {
+  collateralRatio: 1.2,
+  icon: tokenCbeth,
+  name: "cbETH",
+  symbol: "CBETH" as const,
+} as const;
+
+export const CBBTC: CollateralToken = {
+  collateralRatio: 1.25,
+  icon: tokenCbbtc,
+  name: "cbBTC",
+  symbol: "CBBTC" as const,
+} as const;
+
+export const SOL: CollateralToken = {
+  collateralRatio: 1.4,
+  icon: tokenSol,
+  name: "Solana",
+  symbol: "SOL" as const,
+} as const;
+
+export const COLLATERALS: CollateralToken[] = [ETH, RETH, WSTETH, CBETH, CBBTC, SOL];
 
 export const TOKENS_BY_SYMBOL = {
   BOLD,
@@ -117,4 +148,7 @@ export const TOKENS_BY_SYMBOL = {
   SBOLD,
   YBOLD,
   WSTETH,
+  CBETH,
+  CBBTC,
+  SOL,
 } as const;
